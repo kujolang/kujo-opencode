@@ -26,9 +26,17 @@ const kujo = process.env.KUJO_BIN
 function rpcProcess(env) {
   const child = spawn(process.execPath, [server], { env: { ...process.env, ...env }, stdio: ["pipe", "pipe", "pipe"] });
   const pending = new Map(); let next = 1; let stderr = ""; child.stderr.on("data", (chunk) => { stderr += chunk; });
-  createInterface({ input: child.stdout }).on("line", (line) => { const message = JSON.parse(line); pending.get(message.id)?.(message); pending.delete(message.id); });
+  const unsolicited = [];
+  createInterface({ input: child.stdout }).on("line", (line) => {
+    const message = JSON.parse(line);
+    if (pending.has(message.id)) pending.get(message.id)(message);
+    else unsolicited.push(message);
+    pending.delete(message.id);
+  });
   return {
     request(method, params = {}) { const id = next++; child.stdin.write(`${JSON.stringify({ jsonrpc: "2.0", id, method, params })}\n`); return new Promise((resolveMessage, reject) => { pending.set(id, resolveMessage); setTimeout(() => reject(new Error(`RPC timeout: ${method}; ${stderr}`)), 30_000).unref(); }); },
+    write(text) { return new Promise((resolveWrite, reject) => child.stdin.write(text, error => error ? reject(error) : resolveWrite())); },
+    unsolicited,
     close() { child.stdin.end(); child.kill("SIGTERM"); },
   };
 }
@@ -48,6 +56,10 @@ const installation = JSON.parse(await readFile(join(home, "installation.json"), 
 await exec(kujo, ["run", join(installation.sources.dossier.path, "dossier.kujo"), "--interpreter", "--", "init", "--state", join(project, ".dossier-e2e"), "--json"], { cwd: project });
 
 let rpc = rpcProcess(env);
+await rpc.write(`"${"a".repeat(1024 * 1024)}"\n`);
+await rpc.write('null\n');
+assert.deepEqual((await rpc.request("ping")).result, {});
+assert.deepEqual(rpc.unsolicited.map(message => message.error.code), [-32600, -32600]);
 let message = await rpc.request("initialize", { protocolVersion: "1900-01-01" }); assert.equal(message.error.code, -32602);
 message = await rpc.request("initialize", { protocolVersion: "2025-11-25" }); assert.equal(message.result.serverInfo.name, "kujo-opencode");
 message = await rpc.request("tools/list"); assert.equal(message.result.tools.length, 5); assert.ok(message.result.tools.every((tool) => tool._meta["kujo/abilityId"]));

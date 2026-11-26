@@ -1,11 +1,95 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
-import { chmod, mkdir, mkdtemp, writeFile } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
+import { chmod, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { handlers } from "../lib/executor.mjs";
+import { readJson, readLastLines } from "../lib/io.mjs";
 import { installLensBrowser, lensBrowserStatus } from "../lib/lens.mjs";
+import { run } from "../lib/process.mjs";
+import { resolveKujoBinary } from "@kujolang/kujo-runtime";
+
+test("canonical adapter resolves its own source while preserving project data access", async t => {
+  const root = await mkdtemp(join(tmpdir(), "kujo-source-root-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const project = join(root, "project");
+  const source = join(root, "source");
+  await mkdir(project);
+  await mkdir(source);
+  await writeFile(join(project, "fixture.txt"), "project-data");
+  await writeFile(join(project, "messages.kujo"), 'export func greeting() { return "project" }\n');
+  await writeFile(join(source, "messages.kujo"), 'export func greeting() { return "tool" }\n');
+  await writeFile(join(source, "shipcheck.kujo"), 'from messages import greeting\nprintln(greeting() + ":" + read_file("fixture.txt"))\n');
+  const adapter = handlers({ project, config: { kujo_bin: resolveKujoBinary(), sources: { shipcheck: { path: source } } } }).shipcheck;
+  assert.equal((await adapter({ path: "." }, {})).stdout.trim(), "tool:project-data");
+});
+
+test("process supervision rejects pre-cancellation, timeout and excess output", async () => {
+  await assert.rejects(run("missing-test-binary", [], { signal: AbortSignal.abort() }), { name: "AbortError" });
+  await assert.rejects(run(process.execPath, ["-e", "setInterval(() => {}, 1000)"], { timeoutMs: 50 }), { code: "ability_command_timeout" });
+  await assert.rejects(run(process.execPath, ["-e", "console.log('x'.repeat(1024))"], { maxBytes: 32 }), { code: "ability_output_limit" });
+});
+
+test("receipt tails preserve UTF-8 and omit lines outside the byte budget", async t => {
+  const root = await mkdtemp(join(tmpdir(), "kujo-receipt-tail-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const file = join(root, "receipts.jsonl");
+  await writeFile(file, 'abcdef\n"🧪"\n');
+  assert.deepEqual(await readLastLines(file, 1, 7), ['"🧪"']);
+  assert.deepEqual(await readLastLines(file, 2, 6), []);
+  assert.deepEqual(await readLastLines(file, 2, 8), ['"🧪"']);
+});
+
+test("configuration and receipt readers reject FIFOs", { skip: process.platform === "win32" }, async t => {
+  const root = await mkdtemp(join(tmpdir(), "kujo-regular-file-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const fifo = join(root, "config.json");
+  execFileSync("mkfifo", [fifo]);
+  await assert.rejects(readJson(fifo), /expected a JSON file/);
+  await assert.rejects(readLastLines(fifo, 1), /expected a regular receipt file/);
+});
+
+test("loopback Watchdog health responses have a byte limit", async t => {
+  const server = createServer((_request, response) => response.end("x".repeat(256 * 1024 + 1)));
+  await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
+  t.after(() => new Promise(resolve => server.close(resolve)));
+  const adapter = handlers({ project: process.cwd(), config: { sources: {} } }).watchdog;
+  const input = { url: `http://127.0.0.1:${server.address().port}` };
+  await assert.rejects(adapter(input), { code: "watchdog_response_limit" });
+});
+
+test("loopback Watchdog transport bypasses environment proxies and withholds echoed credentials", async t => {
+  const credential = "watchdog-fixture-token";
+  let targetAuth;
+  let proxyRequests = 0;
+  const target = createServer((request, response) => {
+    targetAuth = request.headers.authorization;
+    request.resume();
+    response.end(JSON.stringify({ fixture: credential }));
+  });
+  const proxy = createServer((_request, response) => { proxyRequests += 1; response.writeHead(502).end(); });
+  for (const server of [target, proxy]) {
+    await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
+    t.after(() => new Promise(resolve => server.close(resolve)));
+  }
+  const proxyUrl = `http://127.0.0.1:${proxy.address().port}`;
+  const script = `
+    import { handlers } from './lib/executor.mjs';
+    const adapter = handlers({ project: process.cwd(), config: { sources: {} } }).watchdog_record;
+    try { await adapter({ name: 'fixture', url: process.env.FIXTURE_URL }); }
+    catch (error) { console.log(error.code); }
+  `;
+  const result = await run(process.execPath, ["--input-type=module", "-e", script], { env: {
+    ...process.env, NODE_USE_ENV_PROXY: "1", HTTP_PROXY: proxyUrl, http_proxy: proxyUrl,
+    NO_PROXY: "", no_proxy: "", WDG_API_AUTH_TOKEN: credential, FIXTURE_URL: `http://127.0.0.1:${target.address().port}`,
+  } });
+  assert.equal(result.exitCode, 0, result.stderr);
+  assert.equal(result.stdout.trim(), "watchdog_credential_echo");
+  assert.equal(targetAuth, `Bearer ${credential}`);
+  assert.equal(proxyRequests, 0);
+});
 
 test("Watchdog telemetry adapter emits accepted metadata-only canonical v2", async () => {
   let body = null;
