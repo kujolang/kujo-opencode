@@ -18,12 +18,20 @@ Paths are resolved component-by-component beneath the configured project and
 symbolic links are rejected at every workspace boundary. Skill cleanup accepts
 only package-catalog direct-child names, and purge requires valid installation
 metadata plus a narrowly scoped data root. Child processes use argument arrays
-without a shell, output and execution time are bounded, and Watchdog accepts
-only loopback HTTP and verifies a stored process command before signaling it.
+without a shell and have bounded output and execution time. Canonical Kujo tools
+resolve modules from their own source while keeping the project as the working
+directory. Legacy local Watchdog operations connect directly over loopback HTTP,
+reject redirects, and bound the response before returning it. Watchdog verifies
+the stored process command before signaling it.
 Receipts are mode-0600 append-only local JSONL with bounded rotation and
 preserve host, session, run, agent, model, tool, Ability, effect, policy,
 approval, and artifact identity. Approval consumption and keyed idempotency use
 cross-process file locking; duplicate concurrent execution fails closed.
+
+Setup fetches the selected public source commit and checks it before activation.
+Setup rejects local changes when reusing a pinned source checkout. Use an
+explicit local source path for development. The MCP fallback accepts up to 1 MiB
+per request and up to 32 active tool calls per process.
 
 Lens browser dependencies are not installed implicitly. `kujo-opencode browser
 install` uses Lens's committed npm lockfile and pinned Playwright Chromium

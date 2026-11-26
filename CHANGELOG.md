@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Isolate canonical Kujo module resolution and stop cancelled, timed-out, or oversized child commands.
+- Limit MCP requests, local Watchdog responses, and configuration and receipt reads.
+- Acquire exact companion revisions and reject locally modified pinned checkouts during setup.
+- Reject unknown CLI options and flag values before setup changes project or shared state.
+- Refresh the development dependency lockfile for the OpenCode host SDK.
+
 ## 0.2.1 — 2026-10-21
 
 - Update supported Node.js runtime versions and release packaging metadata.
