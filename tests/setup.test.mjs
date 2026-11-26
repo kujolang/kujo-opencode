@@ -1,15 +1,41 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
-import { lstat, mkdir, mkdtemp, readFile, symlink, writeFile } from "node:fs/promises";
+import { lstat, mkdir, mkdtemp, readFile, rename, rm, symlink, writeFile } from "node:fs/promises";
 import { promisify } from "node:util";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { createApp } from "../lib/app.mjs";
-import { withDataRoot } from "../lib/paths.mjs";
+import { homePaths, withDataRoot } from "../lib/paths.mjs";
 import { loadCatalog } from "../lib/catalog.mjs";
+import { installSources } from "../lib/install.mjs";
 
 const exec = promisify(execFile); const cli = resolve("bin/kujo-opencode.mjs");
+
+test("pinned source reuse preserves past local changes for review", async t => {
+  const root = await mkdtemp(join(tmpdir(), "kujo-pinned-source-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const source = join(root, "source");
+  await mkdir(source);
+  await exec("git", ["init", "-q"], { cwd: source });
+  await exec("git", ["config", "--local", "core.autocrlf", "false"], { cwd: source });
+  await exec("git", ["config", "--local", "core.longpaths", "true"], { cwd: source });
+  await writeFile(join(source, "fixture.txt"), "original\n");
+  await exec("git", ["add", "fixture.txt"], { cwd: source });
+  await exec("git", ["-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "-qm", "fixture"], { cwd: source });
+  const commit = (await exec("git", ["rev-parse", "HEAD"], { cwd: source })).stdout.trim();
+  const catalog = { sources: [{ id: "example", commit }] };
+  await withDataRoot(join(root, "home"), async () => {
+    const { sources } = homePaths();
+    const installed = join(sources, `example-${commit}`);
+    await mkdir(sources, { recursive: true });
+    await rename(source, installed);
+    assert.deepEqual((await installSources(catalog)).example, { path: installed, commit, mode: "pinned" });
+    await writeFile(join(installed, "fixture.txt"), "operator change\n");
+    await assert.rejects(installSources(catalog), /Pinned source contains local changes/);
+    assert.equal(await readFile(join(installed, "fixture.txt"), "utf8"), "operator change\n");
+  });
+});
 
 test("setup, profiles, repair, and uninstall preserve unrelated host config", async () => {
   const root = await mkdtemp(join(tmpdir(), "kujo-opencode-setup-")); const project = join(root, "project"); const sources = join(root, "sources"); const home = join(root, "home"); const linkedRuntime = join(root, "kujo-runtime"); await mkdir(project); await mkdir(sources); await symlink(process.execPath, linkedRuntime);
