@@ -22,15 +22,25 @@ import { installLensBrowser, lensBrowserStatus, recoverLensBrowser } from "../li
 process.stdout.on("error", error => { if (error.code === "EPIPE") process.exit(0); else throw error; });
 
 const command = process.argv[2] || "help";
+const flags = new Set(["json", "force", "purge", "dry-run"]);
+const valueOptions = new Set(["ability", "input", "invocation", "profile", "project", "receipt", "scope", "session", "source-root"]);
 
 function options(values) {
   const result = { _: [] };
   for (let index = 0; index < values.length; index += 1) {
     const value = values[index];
     if (!value.startsWith("--")) { result._.push(value); continue; }
-    const [key, inline] = value.slice(2).split("=", 2);
-    if (["json", "force", "purge", "dry-run"].includes(key)) result[key] = true;
-    else { const next = inline ?? values[++index]; if (!next || next.startsWith("--")) throw new Error(`missing value for --${key}`); result[key] = next; }
+    const separator = value.indexOf("=");
+    const key = value.slice(2, separator === -1 ? undefined : separator);
+    if (flags.has(key)) {
+      if (separator !== -1) throw Error(`--${key} does not take a value`);
+      result[key] = true;
+      continue;
+    }
+    if (!valueOptions.has(key)) throw Error(`unknown option: --${key}`);
+    const next = separator === -1 ? values[++index] : value.slice(separator + 1);
+    if (!next || next.startsWith("--")) throw Error(`missing value for --${key}`);
+    result[key] = next;
   }
   return result;
 }

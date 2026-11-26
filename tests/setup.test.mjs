@@ -12,6 +12,16 @@ import { installSources } from "../lib/install.mjs";
 
 const exec = promisify(execFile); const cli = resolve("bin/kujo-opencode.mjs");
 
+test("setup rejects unknown options and values for effect flags before writing state", async t => {
+  const project = await mkdtemp(join(tmpdir(), "kujo-option-"));
+  t.after(() => rm(project, { recursive: true, force: true }));
+  const env = { ...process.env, KUJO_OPENCODE_HOME: join(project, "state") };
+  for (const [options, expected] of [[['--home', 'fixture'], /unknown option: --home/], [['--force=false'], /--force does not take a value/]]) {
+    await assert.rejects(exec(process.execPath, [cli, "setup", "--project", project, ...options], { env }), expected);
+  }
+  await assert.rejects(lstat(join(project, "state")), { code: "ENOENT" });
+});
+
 test("pinned source reuse preserves past local changes for review", async t => {
   const root = await mkdtemp(join(tmpdir(), "kujo-pinned-source-"));
   t.after(() => rm(root, { recursive: true, force: true }));
