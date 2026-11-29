@@ -126,9 +126,11 @@ using the same installed Lens source.
 
 In a project session, choose `/kujo` → Lifecycle delivery → Enable local Watchdog
 delivery, then review the native permission request. Delivery is off by default.
-Start Watchdog separately with `kujo-opencode services start watchdog`. The default
-endpoint is `http://127.0.0.1:7700`; token-protected services use `WDG_API_AUTH_TOKEN`
-in OpenCode's environment. The bridge never starts the service or changes model
+Start Watchdog separately with `kujo-opencode services start watchdog`.
+For authenticated delivery, set `WDG_API_AUTH_TOKEN` and set
+`KUJO_WATCHDOG_TELEMETRY_URL` if Watchdog uses a loopback origin other than
+`http://127.0.0.1:7700`. Choosing a different origin holds queued events until
+the origins match. The bridge never starts the service or changes model
 providers. It sends only session/tool/model IDs and status metadata, never prompts,
 tool inputs/outputs, response bodies or credentials.
 

@@ -8,7 +8,7 @@ import { join } from "node:path";
 import { handlers } from "../lib/executor.mjs";
 import { readJson, readLastLines } from "../lib/io.mjs";
 import { installLensBrowser, lensBrowserStatus } from "../lib/lens.mjs";
-import { run } from "../lib/process.mjs";
+import { kujoChildEnvironment, run } from "../lib/process.mjs";
 import { resolveKujoBinary } from "@kujolang/kujo-runtime";
 
 test("canonical adapter resolves its own source while preserving project data access", async t => {
@@ -30,6 +30,15 @@ test("process supervision rejects pre-cancellation, timeout and excess output", 
   await assert.rejects(run("missing-test-binary", [], { signal: AbortSignal.abort() }), { name: "AbortError" });
   await assert.rejects(run(process.execPath, ["-e", "setInterval(() => {}, 1000)"], { timeoutMs: 50 }), { code: "ability_command_timeout" });
   await assert.rejects(run(process.execPath, ["-e", "console.log('x'.repeat(1024))"], { maxBytes: 32 }), { code: "ability_output_limit" });
+});
+
+test("Kujo child environment retains explicit module roots without forwarding service credentials", () => {
+  const env = kujoChildEnvironment({ KUJO_MODULE_PATH: "reviewed-root" }, {
+    KUJO_MODULE_PATH: "ambient-root", KUJO_SCRIPT_ARGS: "ambient-args", KUJO_SCRIPT_ARGS_JSON: "[]",
+    KUJO_ABILITY_GATEWAY_TOKEN: "gateway", KUJO_LEASH_TOKEN: "leash", KUJO_WATCHDOG_TOKEN: "watchdog",
+    WDG_API_AUTH_TOKEN: "telemetry", PATH: "fixture-path",
+  });
+  assert.deepEqual(env, { PATH: "fixture-path", KUJO_MODULE_PATH: "reviewed-root", KUJO_ISOLATED_IMPORTS: "1" });
 });
 
 test("receipt tails preserve UTF-8 and omit lines outside the byte budget", async t => {
@@ -78,15 +87,17 @@ test("loopback Watchdog transport bypasses environment proxies and withholds ech
   const script = `
     import { handlers } from './lib/executor.mjs';
     const adapter = handlers({ project: process.cwd(), config: { sources: {} } }).watchdog_record;
-    try { await adapter({ name: 'fixture', url: process.env.FIXTURE_URL }); }
-    catch (error) { console.log(error.code); }
+    for (const url of [process.env.HTTP_PROXY, process.env.KUJO_WATCHDOG_TELEMETRY_URL]) {
+      try { await adapter({ name: 'fixture', url }); }
+      catch (error) { console.log(error.code); }
+    }
   `;
   const result = await run(process.execPath, ["--input-type=module", "-e", script], { env: {
     ...process.env, NODE_USE_ENV_PROXY: "1", HTTP_PROXY: proxyUrl, http_proxy: proxyUrl,
-    NO_PROXY: "", no_proxy: "", WDG_API_AUTH_TOKEN: credential, FIXTURE_URL: `http://127.0.0.1:${target.address().port}`,
+    NO_PROXY: "", no_proxy: "", WDG_API_AUTH_TOKEN: credential, KUJO_WATCHDOG_TELEMETRY_URL: `http://127.0.0.1:${target.address().port}`,
   } });
   assert.equal(result.exitCode, 0, result.stderr);
-  assert.equal(result.stdout.trim(), "watchdog_credential_echo");
+  assert.deepEqual(result.stdout.trim().split(/\r?\n/), ["watchdog_destination_forbidden", "watchdog_credential_echo"]);
   assert.equal(targetAuth, `Bearer ${credential}`);
   assert.equal(proxyRequests, 0);
 });

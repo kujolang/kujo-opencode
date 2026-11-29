@@ -40,7 +40,10 @@ if(pinned){
 }
 const hostVersion=(await exec(process.env.OPENCODE_BIN||'opencode',['--version'],{timeout:30000})).stdout.trim();
 const watchdog=(process.env.KUJO_TEST_TELEMETRY==='1'||process.env.KUJO_TEST_CANCEL_TELEMETRY==='1')?await (await import('./watchdog-host-fixture.mjs')).watchdogHostFixture(root,JSON.parse(await readFile(join(env.KUJO_OPENCODE_HOME,'installation.json'),'utf8'))):null;
-if(watchdog)env.WDG_API_AUTH_TOKEN=watchdog.token;
+if(watchdog){
+ env.WDG_API_AUTH_TOKEN=watchdog.token;
+ env.KUJO_WATCHDOG_TELEMETRY_URL=watchdog.endpoint;
+}
 const host=process.env.OPENCODE_BIN||'opencode';
 const hostEnv={...env}; delete hostEnv.KUJO_OPENCODE_HOME;
 const child=spawn(host,['serve','--hostname','127.0.0.1','--port','0'],{env:hostEnv,cwd:project,stdio:['ignore','pipe','pipe']});

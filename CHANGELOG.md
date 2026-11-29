@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Bind telemetry credentials to the operator’s loopback origin and clear service tokens and inherited script overrides from local Kujo children.
+
 - Isolate canonical Kujo module resolution and stop cancelled, timed-out, or oversized child commands.
 - Limit MCP requests, local Watchdog responses, and configuration and receipt reads.
 - Acquire exact companion revisions and reject locally modified pinned checkouts during setup.

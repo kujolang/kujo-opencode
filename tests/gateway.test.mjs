@@ -21,7 +21,8 @@ async function fixture(t){
  if(state.mode==='mismatch')receipt.invocation_id='other';if(state.mode==='invalid')receipt.duration_ms=-1;
  if(state.mode==='approval'){receipt.status='approval_required';receipt.result=null;res.statusCode=409;res.end(JSON.stringify({error:{details:{receipt}}}));return;}
  if(state.mode==='echo')receipt.result={value:'fixture-secret'};
- res.end(JSON.stringify({data:{receipt,result:receipt.result}}));});
+ const encoded=JSON.stringify({data:{receipt,result:receipt.result}});
+ res.end(state.mode==='echo'?encoded.replaceAll('fixture-secret',String.raw`\u0066ixture-secret`):encoded);});
  await new Promise(r=>server.listen(0,'127.0.0.1',r));t.after(async()=>{server.closeAllConnections();await new Promise(r=>server.close(r));await rm(root,{recursive:true,force:true});});
  const origin=`http://127.0.0.1:${server.address().port}`,env={KUJO_ABILITY_GATEWAY_URL:origin,KUJO_ABILITY_GATEWAY_TOKEN:'fixture-secret'};
  return {root,env,state,input:{origin,tool:structuredClone(tool),input:{},invocation_id:'remote-fixture',idempotency_key:'remote-key',approval_id:'server-issued-fixture'}};

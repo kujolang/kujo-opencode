@@ -15,6 +15,16 @@ test('metadata projection excludes content, headers, errors and unsafe identifie
  const opts=await options();let body;const box=new LifecycleOutbox({...opts,fetchImpl:async(_url,request)=>{body=request.body;return new Response('SECRET',{status:200});},token:()=> 'PRIVATE_TOKEN'});
  await box.capture(raw);assert.doesNotMatch(await readFile(join(box.root,'queue.json'),'utf8'),/SECRET|PRIVATE_TOKEN/);await box.flush();assert.doesNotMatch(body,/SECRET|PRIVATE_TOKEN/);const batch=JSON.parse(body);assert.deepEqual(batch.records[0].content,[]);assert.equal(batch.records[0].privacy.content_mode,'off');assert.equal(batch.records[0].references[0].id,event.sessionID);assert.doesNotMatch(await readFile(join(box.root,'queue.json'),'utf8'),/SECRET|PRIVATE_TOKEN/);
 });
+test('credential origin mismatch holds queued telemetry without spending an attempt',async()=>{
+ const opts=await options();
+ const box=new LifecycleOutbox({...opts,url:'http://127.0.0.1:7701',token:()=> 'fixture',fetchImpl:async()=>assert.fail('unexpected delivery')});
+ const saved=await box.capture(event);
+ assert.equal(saved.queued,true);
+ assert.deepEqual(await box.flush(),{sent:false,reason:'credential_origin_mismatch'});
+ const state=await box.read();
+ assert.equal(state.jobs[0].id,saved.id);
+ assert.equal(state.jobs[0].attempts,0);
+});
 test('uncertain delivery survives restart and reuses canonical deduplication identities',async()=>{
  const opts=await options();let now=100000,first;const one=new LifecycleOutbox({...opts,now:()=>now,fetchImpl:async(_url,request)=>{first=JSON.parse(request.body);throw Error('lost acknowledgement SECRET');}});await one.capture(event);assert.equal((await one.flush()).sent,false);await one.close();now+=2000;
  let second;const two=new LifecycleOutbox({...opts,version:'upgraded',now:()=>now,fetchImpl:async(_url,request)=>{second=JSON.parse(request.body);return new Response('{}');}});assert.equal((await two.flush()).sent,true);assert.deepEqual(second,first);assert.equal((await two.status()).pending,0);assert.equal((await two.status()).delivered,1);

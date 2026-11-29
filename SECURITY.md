@@ -21,7 +21,11 @@ metadata plus a narrowly scoped data root. Child processes use argument arrays
 without a shell and have bounded output and execution time. Canonical Kujo tools
 resolve modules from their own source while keeping the project as the working
 directory. Legacy local Watchdog operations connect directly over loopback HTTP,
-reject redirects, and bound the response before returning it. Watchdog verifies
+reject redirects, and bound the response before returning it.
+Authenticated legacy writes and native lifecycle delivery bind
+`WDG_API_AUTH_TOKEN` to the operator’s `KUJO_WATCHDOG_TELEMETRY_URL` loopback
+origin. Native lifecycle delivery also connects directly. Kujo children do
+not inherit the adapter’s service tokens. Watchdog verifies
 the stored process command before signaling it.
 Receipts are mode-0600 append-only local JSONL with bounded rotation and
 preserve host, session, run, agent, model, tool, Ability, effect, policy,
