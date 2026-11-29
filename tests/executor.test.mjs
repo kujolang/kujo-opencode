@@ -11,6 +11,18 @@ import { installLensBrowser, lensBrowserStatus } from "../lib/lens.mjs";
 import { kujoChildEnvironment, run } from "../lib/process.mjs";
 import { resolveKujoBinary } from "@kujolang/kujo-runtime";
 
+test("Muzzle receives adapter policy before literal workflow arguments", async t => {
+  const project = await mkdtemp(join(tmpdir(), "kujo-muzzle-args-"));
+  t.after(() => rm(project, { recursive: true, force: true }));
+  await writeFile(join(project, "run"), "console.log(JSON.stringify(process.argv.slice(2)))");
+  const handler = handlers({ project, config: { kujo_bin: process.execPath, sources: { muzzle: { path: project } } } }).muzzle;
+  const result = await handler({ path: ".", workflow: "fixture", args: ["--label", "review"] }, {});
+  assert.deepEqual(result.structured, [
+    join(project, "muzzle.kujo"), "--interpreter", "--", "run",
+    "--json", "--policy", "enforce", "--validate-args", "--", "fixture", "--label", "review",
+  ]);
+});
+
 test("canonical adapter resolves its own source while preserving project data access", async t => {
   const root = await mkdtemp(join(tmpdir(), "kujo-source-root-"));
   t.after(() => rm(root, { recursive: true, force: true }));

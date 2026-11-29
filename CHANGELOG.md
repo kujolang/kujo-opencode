@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Separate the enforced Muzzle run policy from literal workflow arguments.
+
 - Keep loopback HTTP requests to the configured Watchdog, Ability Gateway, and Leash off the host proxy dispatcher.
 
 - Verify regular-file identity for local source, Knowledge, and lifecycle reads. Enforce the Knowledge directory entry limit during enumeration.

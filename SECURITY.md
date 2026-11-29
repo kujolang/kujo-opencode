@@ -32,6 +32,8 @@ preserve host, session, run, agent, model, tool, Ability, effect, policy,
 approval, and artifact identity. Approval consumption and keyed idempotency use
 cross-process file locking; duplicate concurrent execution fails closed.
 
+Muzzle receives the adapter’s policy and argument-validation settings before the end-of-options marker. Caller arguments after the workflow name are passed as workflow data.
+
 Setup fetches the selected public source commit and checks it before activation.
 Setup rejects local changes when reusing a pinned source checkout. Use an
 explicit local source path for development. The MCP fallback accepts up to 1 MiB
