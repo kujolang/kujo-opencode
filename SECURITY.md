@@ -24,7 +24,7 @@ directory. Legacy local Watchdog operations connect directly over loopback HTTP,
 reject redirects, and bound the response before returning it.
 Authenticated legacy writes and native lifecycle delivery bind
 `WDG_API_AUTH_TOKEN` to the operator’s `KUJO_WATCHDOG_TELEMETRY_URL` loopback
-origin. Native lifecycle delivery also connects directly. Kujo children do
+origin. The configured Watchdog reader, Ability Gateway, Leash, and native lifecycle transport connect directly for loopback HTTP. Kujo children do
 not inherit the adapter’s service tokens. Watchdog verifies
 the stored process command before signaling it. Source snapshots, offline knowledge, and queued telemetry inspect regular files through a verified descriptor and reject hard links. The corpus inventory stops at its entry limit during enumeration.
 Receipts are mode-0600 append-only local JSONL with bounded rotation and

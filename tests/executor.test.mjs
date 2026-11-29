@@ -102,6 +102,34 @@ test("loopback Watchdog transport bypasses environment proxies and withholds ech
   assert.equal(proxyRequests, 0);
 });
 
+test("configured Watchdog reads connect directly to a loopback service", async t => {
+  let authorization;
+  let proxyRequests = 0;
+  const service = createServer((request, response) => {
+    authorization = request.headers.authorization;
+    response.end('{"ok":true}');
+  });
+  const proxy = createServer((_request, response) => { proxyRequests++; response.writeHead(502).end(); });
+  for (const server of [service, proxy]) {
+    await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
+    t.after(() => new Promise(resolve => server.close(resolve)));
+  }
+  const proxyUrl = `http://127.0.0.1:${proxy.address().port}`;
+  const script = `
+    import { readWatchdog } from './lib/watchdog-read.mjs';
+    const result = await readWatchdog();
+    console.log(result.http_status, result.body.ok);
+  `;
+  const result = await run(process.execPath, ["--input-type=module", "-e", script], { env: {
+    ...process.env, NODE_USE_ENV_PROXY: "1", HTTP_PROXY: proxyUrl, http_proxy: proxyUrl, NO_PROXY: "", no_proxy: "",
+    KUJO_WATCHDOG_URL: `http://127.0.0.1:${service.address().port}`, KUJO_WATCHDOG_TOKEN: "fixture-token",
+  } });
+  assert.equal(result.exitCode, 0, result.stderr);
+  assert.equal(result.stdout.trim(), "200 true");
+  assert.equal(authorization, "Bearer fixture-token");
+  assert.equal(proxyRequests, 0);
+});
+
 test("Watchdog telemetry adapter emits accepted metadata-only canonical v2", async () => {
   let body = null;
   const server = createServer((request, response) => {
