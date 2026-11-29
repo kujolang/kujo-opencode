@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtemp,mkdir,writeFile,rm,symlink,readFile} from 'node:fs/promises';
+import {link,mkdtemp,mkdir,writeFile,rm,symlink,readFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {tmpdir} from 'node:os';
 import {previewKnowledge,indexKnowledge,knowledgeStatus,queryKnowledge} from '../lib/knowledge.mjs';
@@ -12,6 +12,11 @@ test('knowledge preview excludes hidden and unsupported content and refuses syml
 });
 test('knowledge validates names and corpus boundaries before mutation',async t=>{
  const project=await fixture(t);await assert.rejects(previewKnowledge({project,config,input:{name:'../escape'}}),/lowercase/);await assert.rejects(previewKnowledge({project,config,input:{path:'..'}}),/within/);
+});
+test('knowledge excludes linked files from corpus custody',async t=>{
+ const project=await fixture(t);
+ await link(join(project,'docs/guide.md'),join(project,'guide-copy.md'));
+ await assert.rejects(previewKnowledge({project,config,input:{}}),/unlinked regular file/);
 });
 
 test('cancelled preview and oversized corpora fail before creating an index',async t=>{

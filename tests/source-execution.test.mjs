@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtemp,mkdir,writeFile,readFile,symlink} from 'node:fs/promises';
+import {link,mkdtemp,mkdir,writeFile,readFile,rm,symlink} from 'node:fs/promises';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {resolveKujoBinary} from '@kujolang/kujo-runtime';
@@ -25,6 +25,12 @@ test('execution rejects path escapes, symlinks, duplicates and cancellation befo
  for(const files of [['../main.kujo'],['link.kujo'],['main.kujo','main.kujo']])await assert.rejects(previewExecution({project,binary,input:{mode:'run',entry:files[0],files}}));
  const plan=await previewExecution({project,binary,input:{mode:'run',entry:'main.kujo',files:['main.kujo']}});const controller=new AbortController();controller.abort();await assert.rejects(executeSource({project,binary,input:plan.execution_input,signal:controller.signal}));
  await assert.rejects(readFile(join(project,'.kujo/executions')),{code:'ENOENT'});
+});
+test('execution snapshots require sole regular-file custody',async t=>{
+ const project=await root();t.after(()=>rm(project,{recursive:true,force:true}));
+ await writeFile(join(project,'main.kujo'),'println("fixture")');
+ await link(join(project,'main.kujo'),join(project,'copy.kujo'));
+ await assert.rejects(previewExecution({project,binary,input:{mode:'run',entry:'main.kujo',files:['main.kujo']}}),/unlinked regular file/);
 });
 
 test('runtime digest changes cannot execute and failing programs retain output evidence',async()=>{

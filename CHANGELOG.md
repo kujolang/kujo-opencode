@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Verify regular-file identity for local source, Knowledge, and lifecycle reads. Enforce the Knowledge directory entry limit during enumeration.
+
 - Bind telemetry credentials to the operator’s loopback origin and clear service tokens and inherited script overrides from local Kujo children.
 
 - Isolate canonical Kujo module resolution and stop cancelled, timed-out, or oversized child commands.

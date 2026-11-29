@@ -268,7 +268,7 @@ navigation and text search across the complete retained value. Compare two proje
 serialized-result differences; comparison does not establish correctness.
 
 Artifact previews show current local files, which may have changed since the
-run. They reject paths outside the project and symlinks, show at most 64 KiB of
+run. They reject paths outside the project, symbolic links, and hard links, show at most 64 KiB of
 UTF-8 text or 50 directory entries, and do not execute or open external URLs.
 The terminal viewer preserves the complete returned preview in readable pages;
 those server-side file and directory limits still apply.
@@ -418,7 +418,7 @@ so freshness describes the last inspection, not a continuously watched folder.
 Each named index lives under `.kujo/knowledge/`. The corpus supports Markdown,
 plain text and Kujo source, at most 128 files totaling 8 MiB (256 KiB per file).
 Hidden entries, node_modules, dist, vendor and other extensions are excluded;
-symlinks are refused. This is a bounded project workflow, not the whole RAG
+symbolic links and hard links are refused. This is a bounded project workflow, not the whole RAG
 product: existing RAG capabilities retain custom-provider and larger-corpus use.
 
 Failed builds preserve the previous index. After an interrupted installer has
