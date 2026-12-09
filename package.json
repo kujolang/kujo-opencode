@@ -74,16 +74,8 @@
     "agent-skills",
     "ability"
   ],
-  "devDependencies": {
-    "@opencode/plugin": "2.0.31"
-  },
   "exports": {
     ".": "./lib/plugin.mjs",
     "./tui": "./lib/tui.mjs"
-  },
-  "overrides": {
-    "glob": "14.0.6",
-    "minimatch": "11.0.12",
-    "cross-spawn": "7.1.2"
   }
 }
