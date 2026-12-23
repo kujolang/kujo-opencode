@@ -16,6 +16,10 @@ if(dispatchTransportEnabled){assert.ok(process.env.KUJO_TEST_MODEL&&!process.env
 if(journey){assert.ok(selectedJourneys.length>0&&selectedJourneys.length<=6&&new Set(selectedJourneys).size===selectedJourneys.length&&selectedJourneys.every(name=>specialistNames.includes(name)),'Only unique implemented specialist journeys may run');assert.ok(process.env.KUJO_TEST_MODEL&&!process.env.KUJO_TEST_AGENT,'Journey needs an explicit model and owns its specialist identity');for(const flag of ['KUJO_TEST_GUARD','KUJO_TEST_TELEMETRY','KUJO_TEST_CANCEL_TELEMETRY','KUJO_TEST_AUTOTRACK'])assert.notEqual(process.env[flag],'1','Run specialist and lifecycle acceptance separately');}
 if(process.env.KUJO_TEST_TELEMETRY==='1'||process.env.KUJO_TEST_CANCEL_TELEMETRY==='1')assert.ok(process.env.KUJO_TEST_MODEL&&!process.env.KUJO_TEST_AGENT,'Telemetry acceptance needs an explicit model and ordinary Build agent');
 if(process.env.KUJO_TEST_GUARD==='1')assert.ok(process.env.KUJO_TEST_MODEL&&!process.env.KUJO_TEST_AGENT,'Guard acceptance needs an explicit model and ordinary Build agent');
+if(journey||dispatchTransportEnabled||['KUJO_TEST_AUTOTRACK','KUJO_TEST_TELEMETRY','KUJO_TEST_CANCEL_TELEMETRY'].some(flag=>process.env[flag]==='1')){
+ try{await import('@opencode/client');}
+ catch(error){throw Error('Native acceptance requires a working OpenCode client. Run npm install --no-save --ignore-scripts @opencode/client@2.0.31 before setup.',{cause:error});}
+}
 const root=await mkdtemp(join(tmpdir(),'kujo-native-host-'));console.log(`Native fixture: ${root}`);const project=join(root,'project');await mkdir(project);
 if(process.env.GITHUB_OUTPUT)await (await import('node:fs/promises')).appendFile(process.env.GITHUB_OUTPUT,`fixture=${root}\n`);
 await exec('git',['init',project]);

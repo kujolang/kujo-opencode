@@ -212,3 +212,5 @@ within one disposable installation. Each retains its own operations and report
 file. A failed journey stops the suite; partial reports are not a complete pass.
 Use an explicitly authorized provider and the exact release candidate. This mode
 reduces repeated installation and disk use without sharing permission grants.
+
+The runner checks the OpenCode client before creating a specialist fixture. If you see `provider.auth`, reconnect the selected provider in OpenCode before starting a fresh run. Keep account data and raw provider responses out of acceptance reports.

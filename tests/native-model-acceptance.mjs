@@ -5,7 +5,7 @@ import {setTimeout as delay} from 'node:timers/promises';
 
 export function assertProviderHealthy(messages) {
  const failed=messages.data?.find(item=>item.error?.type?.startsWith('provider.'));
- if(failed)throw Error(`Live provider failed before acceptance: ${failed.error.type} (HTTP ${failed.error.status ?? 'unknown'})`);
+ if(failed)throw Error(`Live provider failed before acceptance: ${failed.error.type} (HTTP ${failed.error.status ?? 'unknown'})${failed.error.type==='provider.auth'?'. Reconnect the selected provider in OpenCode before retrying.':''}`);
 }
 
 // Live-provider acceptance is explicit and separate from the offline gate.
