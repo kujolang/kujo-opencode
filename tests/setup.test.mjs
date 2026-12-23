@@ -47,8 +47,10 @@ test("pinned source reuse preserves past local changes for review", async t => {
   });
 });
 
-test("setup, profiles, repair, and uninstall preserve unrelated host config", async () => {
-  const root = await mkdtemp(join(tmpdir(), "kujo-opencode-setup-")); const project = join(root, "project"); const sources = join(root, "sources"); const home = join(root, "home"); const linkedRuntime = join(root, "kujo-runtime"); await mkdir(project); await mkdir(sources); await symlink(process.execPath, linkedRuntime);
+test("setup, profiles, repair, and uninstall preserve unrelated host config", async t => {
+  const root = await mkdtemp(join(tmpdir(), "kujo-opencode-setup-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const project = join(root, "project"); const sources = join(root, "sources"); const home = join(root, "home"); const linkedRuntime = join(root, "kujo-runtime"); await mkdir(project); await mkdir(sources); await symlink(process.execPath, linkedRuntime);
   const catalog = await loadCatalog();
   for (const source of catalog.sources) { await mkdir(join(sources, source.id, "skills"), { recursive: true }); }
   for (const name of ["kujo-scout-workflows", "kujo-patchbrief-workflows", "kujo-shipcheck-workflows", "kujo-changebucket-workflows", "kujo-fence-workflows", "kujo-spec-workflows", "kujo-scent-workflows", "kujo-eval-workflows", "kujo-dispatch-workflows", "kujo-runledger-workflows", "kujo-watchdog-workflows", "kujo-rag-workflows", "kujo-casefile-workflows", "kujo-concord-workflows", "kujo-muzzle-workflows", "kujo-kennel-workflows", "kujo-redact-workflows", "kujo-versionseal-workflows", "kujo-packwrite-workflows", "kujo-tribunal-workflows", "kujo-dossier-workflows", "kujo-howl-workflows", "kujo-lens-workflows"]) { const path = join(sources, "kujo-skills", "skills", name); await mkdir(path, { recursive: true }); await writeFile(join(path, "SKILL.md"), `---\nname: ${name}\ndescription: fixture\n---\n`); }
