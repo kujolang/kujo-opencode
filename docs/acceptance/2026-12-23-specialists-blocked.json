@@ -1,0 +1,10 @@
+{
+  "ok": false,
+  "journey": "understand",
+  "host": "opencode v2.0.31",
+  "model": "openai/gpt-5.6-sol",
+  "error_type": "Error",
+  "reason": "OpenCode returned provider.auth before the first specialist operation completed. The remaining five journeys were not started.",
+  "candidate_commit": "d0d60a2bbf71807f10e41c85b1932b187b145396",
+  "candidate_sha256": "ee5133ab77d33ba8656af36a27154584d7709c79bc84bc3d8dfe8d058ffad709"
+}

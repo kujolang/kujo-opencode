@@ -1,0 +1,700 @@
+{
+  "schema": "kujo.opencode.promotion-host-acceptance/v1",
+  "date": "2026-12-23",
+  "candidate_commit": "d0d60a2bbf71807f10e41c85b1932b187b145396",
+  "candidate_sha256": "ee5133ab77d33ba8656af36a27154584d7709c79bc84bc3d8dfe8d058ffad709",
+  "candidate_run_id": "51278409651",
+  "host_matrix_run_id": "51278916438",
+  "host_matrix_url": "https://github.com/kujolang/kujo-opencode/actions/runs/51278916438",
+  "jobs": [
+    {
+      "name": "native (macos-15, latest, 2.6.7)",
+      "conclusion": "success",
+      "url": "https://github.com/kujolang/kujo-opencode/actions/runs/51278916438/job/158416320256"
+    },
+    {
+      "name": "native (ubuntu-24.04, minimum, 2.0.31)",
+      "conclusion": "success",
+      "url": "https://github.com/kujolang/kujo-opencode/actions/runs/51278916438/job/158416321923"
+    },
+    {
+      "name": "native (ubuntu-24.04, latest, 2.6.7)",
+      "conclusion": "success",
+      "url": "https://github.com/kujolang/kujo-opencode/actions/runs/51278916438/job/158416322879"
+    },
+    {
+      "name": "native (windows-2025, minimum, 2.0.31)",
+      "conclusion": "success",
+      "url": "https://github.com/kujolang/kujo-opencode/actions/runs/51278916438/job/158416323434"
+    },
+    {
+      "name": "native (windows-2025, latest, 2.6.7)",
+      "conclusion": "success",
+      "url": "https://github.com/kujolang/kujo-opencode/actions/runs/51278916438/job/158416324117"
+    },
+    {
+      "name": "native (macos-15, minimum, 2.0.31)",
+      "conclusion": "success",
+      "url": "https://github.com/kujolang/kujo-opencode/actions/runs/51278916438/job/158416411803"
+    },
+    {
+      "name": "resolve",
+      "conclusion": "success",
+      "url": "https://github.com/kujolang/kujo-opencode/actions/runs/51278916438/job/158416411874"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 17641417006,
+      "name": "host-macos-15-latest-2.6.7-d0d60a2bbf71807f10e41c85b1932b187b145396",
+      "digest": "sha256:57dfe2eb3a6ebbe83433fefe8c1802fbbc66ef02f331e136ee6f95d245efcc57",
+      "url": "https://github.com/kujolang/kujo-opencode/actions/runs/51278916438/artifacts/17641417006"
+    },
+    {
+      "id": 17641315258,
+      "name": "native-macos-15-minimum-2.0.31-d0d60a2bbf71807f10e41c85b1932b187b145396",
+      "digest": "sha256:2e293ec1ff8e50e463042c7fedfdec1c92ff076e5a83d8f12f40e6c8a534453a",
+      "url": "https://github.com/kujolang/kujo-opencode/actions/runs/51278916438/artifacts/17641315258"
+    },
+    {
+      "id": 17641272423,
+      "name": "rendered-macos-15-latest-2.6.7-d0d60a2bbf71807f10e41c85b1932b187b145396",
+      "digest": "sha256:f537bd0c8ee6072aa33a083b459ac12498edc931e52c6876f85212be33bef12e",
+      "url": "https://github.com/kujolang/kujo-opencode/actions/runs/51278916438/artifacts/17641272423"
+    },
+    {
+      "id": 17641051804,
+      "name": "rendered-macos-15-minimum-2.0.31-d0d60a2bbf71807f10e41c85b1932b187b145396",
+      "digest": "sha256:b04d1d18fb2faccb59df0c31a5bceb70fb9a27bfee25197a46c167812a5531d3",
+      "url": "https://github.com/kujolang/kujo-opencode/actions/runs/51278916438/artifacts/17641051804"
+    },
+    {
+      "id": 17640975223,
+      "name": "host-windows-2025-minimum-2.0.31-d0d60a2bbf71807f10e41c85b1932b187b145396",
+      "digest": "sha256:4c150d9d15530bffd164dc7e8ffdb7897bf8ebaa0c47fa8e0a05ee43aa016b37",
+      "url": "https://github.com/kujolang/kujo-opencode/actions/runs/51278916438/artifacts/17640975223"
+    },
+    {
+      "id": 17640866081,
+      "name": "fresh-macos-15-d0d60a2bbf71807f10e41c85b1932b187b145396",
+      "digest": "sha256:35cbbf3585baf5c8f7db814fc380fdb676ece4f8840640bc893025ad86497531",
+      "url": "https://github.com/kujolang/kujo-opencode/actions/runs/51278916438/artifacts/17640866081"
+    },
+    {
+      "id": 17640723541,
+      "name": "native-macos-15-latest-2.6.7-d0d60a2bbf71807f10e41c85b1932b187b145396",
+      "digest": "sha256:854dcda0b9ca38798d08fc0d5f3d388f2efc79179ff05ccacc6521b782ac8e0c",
+      "url": "https://github.com/kujolang/kujo-opencode/actions/runs/51278916438/artifacts/17640723541"
+    },
+    {
+      "id": 17640515468,
+      "name": "rendered-ubuntu-24.04-latest-2.6.7-d0d60a2bbf71807f10e41c85b1932b187b145396",
+      "digest": "sha256:82459749138968771cce5994f3385bd7bfc40d25ec70076f0992829efb233ef7",
+      "url": "https://github.com/kujolang/kujo-opencode/actions/runs/51278916438/artifacts/17640515468"
+    },
+    {
+      "id": 17640456158,
+      "name": "fresh-windows-2025-d0d60a2bbf71807f10e41c85b1932b187b145396",
+      "digest": "sha256:800c8154b9ef9b25845ebeb76785800db8992af7d3ed949575561dafa437a7ee",
+      "url": "https://github.com/kujolang/kujo-opencode/actions/runs/51278916438/artifacts/17640456158"
+    },
+    {
+      "id": 17640330885,
+      "name": "host-ubuntu-24.04-latest-2.6.7-d0d60a2bbf71807f10e41c85b1932b187b145396",
+      "digest": "sha256:2b166fb1ea7d095c4babffe369b332dd276c7c6d7edea2002023e734af21b882",
+      "url": "https://github.com/kujolang/kujo-opencode/actions/runs/51278916438/artifacts/17640330885"
+    },
+    {
+      "id": 17640196570,
+      "name": "native-ubuntu-24.04-latest-2.6.7-d0d60a2bbf71807f10e41c85b1932b187b145396",
+      "digest": "sha256:54f0cfa2c565dc1fc7ea1a5b1fcf2953b258f1943ceb773975d4a2c9773965e6",
+      "url": "https://github.com/kujolang/kujo-opencode/actions/runs/51278916438/artifacts/17640196570"
+    },
+    {
+      "id": 17640071435,
+      "name": "fresh-ubuntu-24.04-d0d60a2bbf71807f10e41c85b1932b187b145396",
+      "digest": "sha256:580cbcdd198584aafa84d0f629026a6e25625aa5c10fefecb8a734c7769e8cfd",
+      "url": "https://github.com/kujolang/kujo-opencode/actions/runs/51278916438/artifacts/17640071435"
+    },
+    {
+      "id": 17640036825,
+      "name": "native-ubuntu-24.04-minimum-2.0.31-d0d60a2bbf71807f10e41c85b1932b187b145396",
+      "digest": "sha256:5d584fd140e5226ea784c734af953668013bd0fe81a51bf5c305af09614b0f67",
+      "url": "https://github.com/kujolang/kujo-opencode/actions/runs/51278916438/artifacts/17640036825"
+    },
+    {
+      "id": 17640026927,
+      "name": "host-ubuntu-24.04-minimum-2.0.31-d0d60a2bbf71807f10e41c85b1932b187b145396",
+      "digest": "sha256:dd1a5450d994d0efb0a013c4dce3dba6a051b8373799b437ae381f5f6f68de86",
+      "url": "https://github.com/kujolang/kujo-opencode/actions/runs/51278916438/artifacts/17640026927"
+    },
+    {
+      "id": 17639911319,
+      "name": "rendered-ubuntu-24.04-minimum-2.0.31-d0d60a2bbf71807f10e41c85b1932b187b145396",
+      "digest": "sha256:e961a6bfeac519259dbafed60c3c5526c38ff9ec618b17deb07247e611d83386",
+      "url": "https://github.com/kujolang/kujo-opencode/actions/runs/51278916438/artifacts/17639911319"
+    },
+    {
+      "id": 17639693878,
+      "name": "host-macos-15-minimum-2.0.31-d0d60a2bbf71807f10e41c85b1932b187b145396",
+      "digest": "sha256:a6192fe8ce7a36d86d7829426d849f530d9075face82f10bb74558c1e41c4948",
+      "url": "https://github.com/kujolang/kujo-opencode/actions/runs/51278916438/artifacts/17639693878"
+    },
+    {
+      "id": 17639674174,
+      "name": "rendered-windows-2025-minimum-2.0.31-d0d60a2bbf71807f10e41c85b1932b187b145396",
+      "digest": "sha256:d2fd95666259d5077f0d92ad397583bc6664de3dc57f748cda5bb755895f5f29",
+      "url": "https://github.com/kujolang/kujo-opencode/actions/runs/51278916438/artifacts/17639674174"
+    },
+    {
+      "id": 17639347424,
+      "name": "rendered-windows-2025-latest-2.6.7-d0d60a2bbf71807f10e41c85b1932b187b145396",
+      "digest": "sha256:99c3e746a70124152ec6be26f78bbcc639be8df02c0d608d90e19ad55c63a5b9",
+      "url": "https://github.com/kujolang/kujo-opencode/actions/runs/51278916438/artifacts/17639347424"
+    },
+    {
+      "id": 17639308501,
+      "name": "native-windows-2025-minimum-2.0.31-d0d60a2bbf71807f10e41c85b1932b187b145396",
+      "digest": "sha256:dde66c8f4d442b66c527719aed0b1fd056dd7dd1691678aa966ed82396867ea3",
+      "url": "https://github.com/kujolang/kujo-opencode/actions/runs/51278916438/artifacts/17639308501"
+    },
+    {
+      "id": 17638633922,
+      "name": "host-windows-2025-latest-2.6.7-d0d60a2bbf71807f10e41c85b1932b187b145396",
+      "digest": "sha256:7c4d65a2ef9edbe9d9fcb6ccb9409859ba4340a861e8f498746bec03bf0c315b",
+      "url": "https://github.com/kujolang/kujo-opencode/actions/runs/51278916438/artifacts/17638633922"
+    },
+    {
+      "id": 17638554192,
+      "name": "native-windows-2025-latest-2.6.7-d0d60a2bbf71807f10e41c85b1932b187b145396",
+      "digest": "sha256:6a138ea711cedaf77faebe3a0721a57e41b358372f225eafcc7e670f41b2e815",
+      "url": "https://github.com/kujolang/kujo-opencode/actions/runs/51278916438/artifacts/17638554192"
+    }
+  ],
+  "verification": [
+    {
+      "artifact": "native-macos-15-minimum-2.0.31-d0d60a2bbf71807f10e41c85b1932b187b145396",
+      "evidence": {
+        "ok": true,
+        "host": "opencode v2.0.31",
+        "platform": "darwin",
+        "arch": "arm64",
+        "pinned_sources": true,
+        "rendered_tui": false,
+        "candidate_commit": "d0d60a2bbf71807f10e41c85b1932b187b145396",
+        "candidate_sha256": "ee5133ab77d33ba8656af36a27154584d7709c79bc84bc3d8dfe8d058ffad709",
+        "candidate_integrity": "sha512-0AwYNZpw7OAZ7YuWhBUB/jKw8xwp9wIy9qJZCwlyZJki/LfDGfg3YZQ3exO9WooCAluA6mvHcN7dXsoRXTjlig==",
+        "live": null,
+        "specialistJourney": null,
+        "specialistJourneys": [],
+        "dispatchTransport": null,
+        "failureGuard": null,
+        "cancellation": null,
+        "telemetry": null,
+        "commands": [
+          "kujo-status",
+          "kujo-evidence",
+          "kujo-profile",
+          "kujo-doctor",
+          "kujo-review"
+        ],
+        "native_status_recorded": true,
+        "native_evidence_recorded": true,
+        "native_profile_permission": true,
+        "native_capability_permissions": true,
+        "native_lifecycle_permissions": true,
+        "native_session_runledger": true,
+        "nativeTransportRecovery": {
+          "forwarded_requests": 1,
+          "upstream_status": 200,
+          "upstream_response_consumed": true,
+          "client_response_lost": true,
+          "scope": "session RunLedger start; no inference or Dispatch transport claim",
+          "run_id": "2026-12-23-glm-5-3-flash-free-opencode-session-ses-d5e17c1a2ffecbtleftrhc1dy9-001"
+        },
+        "native_browser_readiness": true,
+        "native_knowledge_verified": true,
+        "native_automatic_tracking": false,
+        "browser_ready": false,
+        "model_call": false
+      }
+    },
+    {
+      "artifact": "rendered-macos-15-latest-2.6.7-d0d60a2bbf71807f10e41c85b1932b187b145396",
+      "evidence": {
+        "ok": true,
+        "host": "opencode v2.6.7",
+        "terminal_backend": "posix",
+        "service_result_pages": null,
+        "dimensions": [
+          80,
+          24
+        ],
+        "initial_requested_session": "ses_kujo_terminal_b403936da9e246f09c974d5ae7d167f0",
+        "model_call": false,
+        "effects_approved": true,
+        "rendered_ledger": true,
+        "rendered_automatic_completion": false,
+        "rendered_completion_evidence": false,
+        "live_ship_specialist": false,
+        "rendered_leash": false,
+        "rendered_gateway": false,
+        "candidate_commit": "d0d60a2bbf71807f10e41c85b1932b187b145396",
+        "candidate_sha256": "ee5133ab77d33ba8656af36a27154584d7709c79bc84bc3d8dfe8d058ffad709",
+        "candidate_integrity": "sha512-0AwYNZpw7OAZ7YuWhBUB/jKw8xwp9wIy9qJZCwlyZJki/LfDGfg3YZQ3exO9WooCAluA6mvHcN7dXsoRXTjlig==",
+        "pinned_sources": true
+      }
+    },
+    {
+      "artifact": "rendered-macos-15-minimum-2.0.31-d0d60a2bbf71807f10e41c85b1932b187b145396",
+      "evidence": {
+        "ok": true,
+        "host": "opencode v2.0.31",
+        "terminal_backend": "posix",
+        "service_result_pages": null,
+        "dimensions": [
+          80,
+          24
+        ],
+        "initial_requested_session": "ses_kujo_terminal_5132c47fb01c43af8628504857c7bbe4",
+        "model_call": false,
+        "effects_approved": true,
+        "rendered_ledger": true,
+        "rendered_automatic_completion": false,
+        "rendered_completion_evidence": false,
+        "live_ship_specialist": false,
+        "rendered_leash": false,
+        "rendered_gateway": false,
+        "candidate_commit": "d0d60a2bbf71807f10e41c85b1932b187b145396",
+        "candidate_sha256": "ee5133ab77d33ba8656af36a27154584d7709c79bc84bc3d8dfe8d058ffad709",
+        "candidate_integrity": "sha512-0AwYNZpw7OAZ7YuWhBUB/jKw8xwp9wIy9qJZCwlyZJki/LfDGfg3YZQ3exO9WooCAluA6mvHcN7dXsoRXTjlig==",
+        "pinned_sources": true
+      }
+    },
+    {
+      "artifact": "fresh-macos-15-d0d60a2bbf71807f10e41c85b1932b187b145396",
+      "evidence": {
+        "ok": true,
+        "registry_consumer": false,
+        "candidate_commit": "d0d60a2bbf71807f10e41c85b1932b187b145396",
+        "candidate_sha256": "ee5133ab77d33ba8656af36a27154584d7709c79bc84bc3d8dfe8d058ffad709",
+        "candidate_integrity": "sha512-0AwYNZpw7OAZ7YuWhBUB/jKw8xwp9wIy9qJZCwlyZJki/LfDGfg3YZQ3exO9WooCAluA6mvHcN7dXsoRXTjlig==",
+        "upgrade": "0.1.0 -> 0.2.2",
+        "old_project_retained": true,
+        "mixed_version_verified": true,
+        "fresh_sources": 28,
+        "packed_mcp_tools": 10,
+        "starter_kinds": [
+          "script",
+          "agent",
+          "api",
+          "mcp"
+        ],
+        "starter_services_verified": true,
+        "agent_fixture_verified": true,
+        "session_runledger_verified": true,
+        "browser_launch_verified": true,
+        "browser_check_verified": true,
+        "knowledge_verified": true,
+        "fixture_workdirs_retained": false
+      }
+    },
+    {
+      "artifact": "native-macos-15-latest-2.6.7-d0d60a2bbf71807f10e41c85b1932b187b145396",
+      "evidence": {
+        "ok": true,
+        "host": "opencode v2.6.7",
+        "platform": "darwin",
+        "arch": "arm64",
+        "pinned_sources": true,
+        "rendered_tui": false,
+        "candidate_commit": "d0d60a2bbf71807f10e41c85b1932b187b145396",
+        "candidate_sha256": "ee5133ab77d33ba8656af36a27154584d7709c79bc84bc3d8dfe8d058ffad709",
+        "candidate_integrity": "sha512-0AwYNZpw7OAZ7YuWhBUB/jKw8xwp9wIy9qJZCwlyZJki/LfDGfg3YZQ3exO9WooCAluA6mvHcN7dXsoRXTjlig==",
+        "live": null,
+        "specialistJourney": null,
+        "specialistJourneys": [],
+        "dispatchTransport": null,
+        "failureGuard": null,
+        "cancellation": null,
+        "telemetry": null,
+        "commands": [
+          "kujo-status",
+          "kujo-evidence",
+          "kujo-profile",
+          "kujo-doctor",
+          "kujo-review"
+        ],
+        "native_status_recorded": true,
+        "native_evidence_recorded": true,
+        "native_profile_permission": true,
+        "native_capability_permissions": true,
+        "native_lifecycle_permissions": true,
+        "native_session_runledger": true,
+        "nativeTransportRecovery": {
+          "forwarded_requests": 1,
+          "upstream_status": 200,
+          "upstream_response_consumed": true,
+          "client_response_lost": true,
+          "scope": "session RunLedger start; no inference or Dispatch transport claim",
+          "run_id": "2026-12-23-glm-5-3-flash-free-opencode-session-ses-d5e099930ffevgee0vqfhzlkhb-001"
+        },
+        "native_browser_readiness": true,
+        "native_knowledge_verified": true,
+        "native_automatic_tracking": false,
+        "browser_ready": false,
+        "model_call": false
+      }
+    },
+    {
+      "artifact": "rendered-ubuntu-24.04-latest-2.6.7-d0d60a2bbf71807f10e41c85b1932b187b145396",
+      "evidence": {
+        "ok": true,
+        "host": "opencode v2.6.7",
+        "terminal_backend": "posix",
+        "service_result_pages": null,
+        "dimensions": [
+          80,
+          24
+        ],
+        "initial_requested_session": "ses_kujo_terminal_b639ace243fe4eab951d7e88ccaf48a6",
+        "model_call": false,
+        "effects_approved": true,
+        "rendered_ledger": true,
+        "rendered_automatic_completion": false,
+        "rendered_completion_evidence": false,
+        "live_ship_specialist": false,
+        "rendered_leash": false,
+        "rendered_gateway": false,
+        "candidate_commit": "d0d60a2bbf71807f10e41c85b1932b187b145396",
+        "candidate_sha256": "ee5133ab77d33ba8656af36a27154584d7709c79bc84bc3d8dfe8d058ffad709",
+        "candidate_integrity": "sha512-0AwYNZpw7OAZ7YuWhBUB/jKw8xwp9wIy9qJZCwlyZJki/LfDGfg3YZQ3exO9WooCAluA6mvHcN7dXsoRXTjlig==",
+        "pinned_sources": true
+      }
+    },
+    {
+      "artifact": "fresh-windows-2025-d0d60a2bbf71807f10e41c85b1932b187b145396",
+      "evidence": {
+        "ok": true,
+        "registry_consumer": false,
+        "candidate_commit": "d0d60a2bbf71807f10e41c85b1932b187b145396",
+        "candidate_sha256": "ee5133ab77d33ba8656af36a27154584d7709c79bc84bc3d8dfe8d058ffad709",
+        "candidate_integrity": "sha512-0AwYNZpw7OAZ7YuWhBUB/jKw8xwp9wIy9qJZCwlyZJki/LfDGfg3YZQ3exO9WooCAluA6mvHcN7dXsoRXTjlig==",
+        "upgrade": "0.1.0 -> 0.2.2",
+        "old_project_retained": true,
+        "mixed_version_verified": true,
+        "fresh_sources": 28,
+        "packed_mcp_tools": 10,
+        "starter_kinds": [
+          "script",
+          "agent",
+          "api",
+          "mcp"
+        ],
+        "starter_services_verified": true,
+        "agent_fixture_verified": true,
+        "session_runledger_verified": true,
+        "browser_launch_verified": true,
+        "browser_check_verified": true,
+        "knowledge_verified": true,
+        "fixture_workdirs_retained": false
+      }
+    },
+    {
+      "artifact": "native-ubuntu-24.04-latest-2.6.7-d0d60a2bbf71807f10e41c85b1932b187b145396",
+      "evidence": {
+        "ok": true,
+        "host": "opencode v2.6.7",
+        "platform": "linux",
+        "arch": "x64",
+        "pinned_sources": true,
+        "rendered_tui": false,
+        "candidate_commit": "d0d60a2bbf71807f10e41c85b1932b187b145396",
+        "candidate_sha256": "ee5133ab77d33ba8656af36a27154584d7709c79bc84bc3d8dfe8d058ffad709",
+        "candidate_integrity": "sha512-0AwYNZpw7OAZ7YuWhBUB/jKw8xwp9wIy9qJZCwlyZJki/LfDGfg3YZQ3exO9WooCAluA6mvHcN7dXsoRXTjlig==",
+        "live": null,
+        "specialistJourney": null,
+        "specialistJourneys": [],
+        "dispatchTransport": null,
+        "failureGuard": null,
+        "cancellation": null,
+        "telemetry": null,
+        "commands": [
+          "kujo-status",
+          "kujo-evidence",
+          "kujo-profile",
+          "kujo-doctor",
+          "kujo-review"
+        ],
+        "native_status_recorded": true,
+        "native_evidence_recorded": true,
+        "native_profile_permission": true,
+        "native_capability_permissions": true,
+        "native_lifecycle_permissions": true,
+        "native_session_runledger": true,
+        "nativeTransportRecovery": {
+          "forwarded_requests": 1,
+          "upstream_status": 200,
+          "upstream_response_consumed": true,
+          "client_response_lost": true,
+          "scope": "session RunLedger start; no inference or Dispatch transport claim",
+          "run_id": "2026-12-23-glm-5-3-flash-free-opencode-session-ses-d5e23a6f9ffex4k8h7cq6vxdte-001"
+        },
+        "native_browser_readiness": true,
+        "native_knowledge_verified": true,
+        "native_automatic_tracking": false,
+        "browser_ready": false,
+        "model_call": false
+      }
+    },
+    {
+      "artifact": "fresh-ubuntu-24.04-d0d60a2bbf71807f10e41c85b1932b187b145396",
+      "evidence": {
+        "ok": true,
+        "registry_consumer": false,
+        "candidate_commit": "d0d60a2bbf71807f10e41c85b1932b187b145396",
+        "candidate_sha256": "ee5133ab77d33ba8656af36a27154584d7709c79bc84bc3d8dfe8d058ffad709",
+        "candidate_integrity": "sha512-0AwYNZpw7OAZ7YuWhBUB/jKw8xwp9wIy9qJZCwlyZJki/LfDGfg3YZQ3exO9WooCAluA6mvHcN7dXsoRXTjlig==",
+        "upgrade": "0.1.0 -> 0.2.2",
+        "old_project_retained": true,
+        "mixed_version_verified": true,
+        "fresh_sources": 28,
+        "packed_mcp_tools": 10,
+        "starter_kinds": [
+          "script",
+          "agent",
+          "api",
+          "mcp"
+        ],
+        "starter_services_verified": true,
+        "agent_fixture_verified": true,
+        "session_runledger_verified": true,
+        "browser_launch_verified": true,
+        "browser_check_verified": true,
+        "knowledge_verified": true,
+        "fixture_workdirs_retained": false
+      }
+    },
+    {
+      "artifact": "native-ubuntu-24.04-minimum-2.0.31-d0d60a2bbf71807f10e41c85b1932b187b145396",
+      "evidence": {
+        "ok": true,
+        "host": "opencode v2.0.31",
+        "platform": "linux",
+        "arch": "x64",
+        "pinned_sources": true,
+        "rendered_tui": false,
+        "candidate_commit": "d0d60a2bbf71807f10e41c85b1932b187b145396",
+        "candidate_sha256": "ee5133ab77d33ba8656af36a27154584d7709c79bc84bc3d8dfe8d058ffad709",
+        "candidate_integrity": "sha512-0AwYNZpw7OAZ7YuWhBUB/jKw8xwp9wIy9qJZCwlyZJki/LfDGfg3YZQ3exO9WooCAluA6mvHcN7dXsoRXTjlig==",
+        "live": null,
+        "specialistJourney": null,
+        "specialistJourneys": [],
+        "dispatchTransport": null,
+        "failureGuard": null,
+        "cancellation": null,
+        "telemetry": null,
+        "commands": [
+          "kujo-status",
+          "kujo-evidence",
+          "kujo-profile",
+          "kujo-doctor",
+          "kujo-review"
+        ],
+        "native_status_recorded": true,
+        "native_evidence_recorded": true,
+        "native_profile_permission": true,
+        "native_capability_permissions": true,
+        "native_lifecycle_permissions": true,
+        "native_session_runledger": true,
+        "nativeTransportRecovery": {
+          "forwarded_requests": 1,
+          "upstream_status": 200,
+          "upstream_response_consumed": true,
+          "client_response_lost": true,
+          "scope": "session RunLedger start; no inference or Dispatch transport claim",
+          "run_id": "2026-12-23-glm-5-3-flash-free-opencode-session-ses-d5e22e430ffeqn9lnhsr963ud6-001"
+        },
+        "native_browser_readiness": true,
+        "native_knowledge_verified": true,
+        "native_automatic_tracking": false,
+        "browser_ready": false,
+        "model_call": false
+      }
+    },
+    {
+      "artifact": "rendered-ubuntu-24.04-minimum-2.0.31-d0d60a2bbf71807f10e41c85b1932b187b145396",
+      "evidence": {
+        "ok": true,
+        "host": "opencode v2.0.31",
+        "terminal_backend": "posix",
+        "service_result_pages": null,
+        "dimensions": [
+          80,
+          24
+        ],
+        "initial_requested_session": "ses_kujo_terminal_8a01c41c652a4d758769331857653337",
+        "model_call": false,
+        "effects_approved": true,
+        "rendered_ledger": true,
+        "rendered_automatic_completion": false,
+        "rendered_completion_evidence": false,
+        "live_ship_specialist": false,
+        "rendered_leash": false,
+        "rendered_gateway": false,
+        "candidate_commit": "d0d60a2bbf71807f10e41c85b1932b187b145396",
+        "candidate_sha256": "ee5133ab77d33ba8656af36a27154584d7709c79bc84bc3d8dfe8d058ffad709",
+        "candidate_integrity": "sha512-0AwYNZpw7OAZ7YuWhBUB/jKw8xwp9wIy9qJZCwlyZJki/LfDGfg3YZQ3exO9WooCAluA6mvHcN7dXsoRXTjlig==",
+        "pinned_sources": true
+      }
+    },
+    {
+      "artifact": "rendered-windows-2025-minimum-2.0.31-d0d60a2bbf71807f10e41c85b1932b187b145396",
+      "evidence": {
+        "ok": true,
+        "host": "opencode v2.0.31",
+        "terminal_backend": "conpty",
+        "service_result_pages": null,
+        "dimensions": [
+          80,
+          24
+        ],
+        "initial_requested_session": "ses_kujo_terminal_2c59e76357d9449c96ebd156b00cb7f1",
+        "model_call": false,
+        "effects_approved": true,
+        "rendered_ledger": true,
+        "rendered_automatic_completion": false,
+        "rendered_completion_evidence": false,
+        "live_ship_specialist": false,
+        "rendered_leash": false,
+        "rendered_gateway": false,
+        "candidate_commit": "d0d60a2bbf71807f10e41c85b1932b187b145396",
+        "candidate_sha256": "ee5133ab77d33ba8656af36a27154584d7709c79bc84bc3d8dfe8d058ffad709",
+        "candidate_integrity": "sha512-0AwYNZpw7OAZ7YuWhBUB/jKw8xwp9wIy9qJZCwlyZJki/LfDGfg3YZQ3exO9WooCAluA6mvHcN7dXsoRXTjlig==",
+        "pinned_sources": true
+      }
+    },
+    {
+      "artifact": "rendered-windows-2025-latest-2.6.7-d0d60a2bbf71807f10e41c85b1932b187b145396",
+      "evidence": {
+        "ok": true,
+        "host": "opencode v2.6.7",
+        "terminal_backend": "conpty",
+        "service_result_pages": null,
+        "dimensions": [
+          80,
+          24
+        ],
+        "initial_requested_session": "ses_kujo_terminal_746a20609b41472484e7ad999513cc5e",
+        "model_call": false,
+        "effects_approved": true,
+        "rendered_ledger": true,
+        "rendered_automatic_completion": false,
+        "rendered_completion_evidence": false,
+        "live_ship_specialist": false,
+        "rendered_leash": false,
+        "rendered_gateway": false,
+        "candidate_commit": "d0d60a2bbf71807f10e41c85b1932b187b145396",
+        "candidate_sha256": "ee5133ab77d33ba8656af36a27154584d7709c79bc84bc3d8dfe8d058ffad709",
+        "candidate_integrity": "sha512-0AwYNZpw7OAZ7YuWhBUB/jKw8xwp9wIy9qJZCwlyZJki/LfDGfg3YZQ3exO9WooCAluA6mvHcN7dXsoRXTjlig==",
+        "pinned_sources": true
+      }
+    },
+    {
+      "artifact": "native-windows-2025-minimum-2.0.31-d0d60a2bbf71807f10e41c85b1932b187b145396",
+      "evidence": {
+        "ok": true,
+        "host": "opencode v2.0.31",
+        "platform": "win32",
+        "arch": "x64",
+        "pinned_sources": true,
+        "rendered_tui": false,
+        "candidate_commit": "d0d60a2bbf71807f10e41c85b1932b187b145396",
+        "candidate_sha256": "ee5133ab77d33ba8656af36a27154584d7709c79bc84bc3d8dfe8d058ffad709",
+        "candidate_integrity": "sha512-0AwYNZpw7OAZ7YuWhBUB/jKw8xwp9wIy9qJZCwlyZJki/LfDGfg3YZQ3exO9WooCAluA6mvHcN7dXsoRXTjlig==",
+        "live": null,
+        "specialistJourney": null,
+        "specialistJourneys": [],
+        "dispatchTransport": null,
+        "failureGuard": null,
+        "cancellation": null,
+        "telemetry": null,
+        "commands": [
+          "kujo-status",
+          "kujo-evidence",
+          "kujo-profile",
+          "kujo-doctor",
+          "kujo-review"
+        ],
+        "native_status_recorded": true,
+        "native_evidence_recorded": true,
+        "native_profile_permission": true,
+        "native_capability_permissions": true,
+        "native_lifecycle_permissions": true,
+        "native_session_runledger": true,
+        "nativeTransportRecovery": {
+          "forwarded_requests": 1,
+          "upstream_status": 200,
+          "upstream_response_consumed": true,
+          "client_response_lost": true,
+          "scope": "session RunLedger start; no inference or Dispatch transport claim",
+          "run_id": "2026-12-23-glm-5-3-flash-free-opencode-session-ses-d5e200dcaffeu4atluxqiaw6tg-001"
+        },
+        "native_browser_readiness": true,
+        "native_knowledge_verified": true,
+        "native_automatic_tracking": false,
+        "browser_ready": false,
+        "model_call": false
+      }
+    },
+    {
+      "artifact": "native-windows-2025-latest-2.6.7-d0d60a2bbf71807f10e41c85b1932b187b145396",
+      "evidence": {
+        "ok": true,
+        "host": "opencode v2.6.7",
+        "platform": "win32",
+        "arch": "x64",
+        "pinned_sources": true,
+        "rendered_tui": false,
+        "candidate_commit": "d0d60a2bbf71807f10e41c85b1932b187b145396",
+        "candidate_sha256": "ee5133ab77d33ba8656af36a27154584d7709c79bc84bc3d8dfe8d058ffad709",
+        "candidate_integrity": "sha512-0AwYNZpw7OAZ7YuWhBUB/jKw8xwp9wIy9qJZCwlyZJki/LfDGfg3YZQ3exO9WooCAluA6mvHcN7dXsoRXTjlig==",
+        "live": null,
+        "specialistJourney": null,
+        "specialistJourneys": [],
+        "dispatchTransport": null,
+        "failureGuard": null,
+        "cancellation": null,
+        "telemetry": null,
+        "commands": [
+          "kujo-status",
+          "kujo-evidence",
+          "kujo-profile",
+          "kujo-doctor",
+          "kujo-review"
+        ],
+        "native_status_recorded": true,
+        "native_evidence_recorded": true,
+        "native_profile_permission": true,
+        "native_capability_permissions": true,
+        "native_lifecycle_permissions": true,
+        "native_session_runledger": true,
+        "nativeTransportRecovery": {
+          "forwarded_requests": 1,
+          "upstream_status": 200,
+          "upstream_response_consumed": true,
+          "client_response_lost": true,
+          "scope": "session RunLedger start; no inference or Dispatch transport claim",
+          "run_id": "2026-12-23-glm-5-3-flash-free-opencode-session-ses-d5e230be6ffeivvq1src1rphnq-001"
+        },
+        "native_browser_readiness": true,
+        "native_knowledge_verified": true,
+        "native_automatic_tracking": false,
+        "browser_ready": false,
+        "model_call": false
+      }
+    }
+  ],
+  "status": "passed",
+  "scope": "Fresh install and upgrade on three operating systems. Native and rendered checks on OpenCode 2.0.31 and 2.6.7. No model inference in CI."
+}

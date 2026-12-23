@@ -16,6 +16,18 @@ checked again after the host finishes, including late tool execution.
 The runner contract tests are part of `npm test`. Fake-host tests verify request
 handling and refusal behavior; they do not prove a live specialist passed.
 
+## Prepare the live test client
+
+The live harness imports the official OpenCode client to interrupt its own
+sessions. Install it in the disposable test checkout after npm ci. The
+published plugin and the offline matrix do not require this dependency.
+For the minimum supported standalone host, run
+
+```sh
+npm install --no-save --ignore-scripts @opencode/client@2.0.31
+node --input-type=module -e "await import('@opencode/client')"
+```
+
 ## Understand journey
 
 `KUJO_TEST_JOURNEY=understand` selects the real `kujo-understand` agent, after the
