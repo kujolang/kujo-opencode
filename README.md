@@ -32,7 +32,7 @@ You can also install the matching archive from the
 [release page](https://github.com/kujolang/kujo-opencode/releases):
 
 ```sh
-npm install --global /path/to/kujolang-kujo-opencode-0.2.1.tgz
+npm install --global /path/to/kujolang-kujo-opencode-0.2.2.tgz
 ```
 
 Setup downloads 28 pinned repositories, installs the Kujo runtime and adds the

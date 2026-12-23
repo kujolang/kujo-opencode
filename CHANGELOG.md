@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.2.2 - Unreleased
+
+- Pin Kujo 1.11.0 for the integration and setup fixtures.
 
 - Separate the enforced Muzzle run policy from literal workflow arguments.
 

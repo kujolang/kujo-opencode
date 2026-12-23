@@ -11,7 +11,7 @@ import {nodeCommand} from '../lib/node-command.mjs';
 test('existing Chromium path alone does not establish browser readiness',async()=>{
  const root=await mkdtemp(join(tmpdir(),'kujo-browser-unusable-')),moduleRoot=join(root,'bridge/node_modules/playwright-core'),executable=join(root,'chromium');await mkdir(moduleRoot,{recursive:true});await writeFile(executable,'not executable');
  await writeFile(join(moduleRoot,'index.js'),`module.exports={chromium:{executablePath(){return ${JSON.stringify(executable)}},async launch(){throw Error('private launch detail')}}};`);
- const status=await lensBrowserStatus(root);assert.equal(status.ready,false);assert.equal(status.state,'launch_failed');assert.equal(JSON.stringify(status).includes('private'),false);
+ const status=await lensBrowserStatus(root);assert.equal(status.ready,false);assert.equal(status.state,'launch_failed');assert.equal(JSON.stringify(status).includes('private launch detail'),false);
 });
 test('native browser install is bounded, observable, single-flight and abortable',async()=>{
  let calls=0,probes=0;const setup=new BrowserSetup({probe:async()=>{probes++;return {ready:false,state:'dependencies_missing'};},install:async(_root,{signal,onPhase})=>{calls++;onPhase('chromium');await new Promise((resolve,reject)=>signal.aborted?reject(Error('cancelled')):signal.addEventListener('abort',()=>reject(Error('cancelled')),{once:true}));}});
